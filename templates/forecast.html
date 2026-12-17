@@ -1,0 +1,300 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071c2c">
+    <meta name="description" content="Weather forecast dashboard">
+
+    <title>Weather Application | Forecast</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard-main">
+
+        <!-- TOP HEADER -->
+        <header class="top-header">
+
+            <div class="header-left">
+                <div>
+                    <h1>Weather Forecast</h1>
+                    <p class="subtitle">
+                        Hourly and five-day weather prediction
+                    </p>
+                </div>
+            </div>
+
+            <div class="header-status">
+                <span class="status-dot"></span>
+                Live Weather Dashboard
+            </div>
+
+            <div class="user-info">
+                <span>
+                    👤 Welcome, {{ session.get('user_name', 'User') }}
+                </span>
+            </div>
+
+        </header>
+
+
+        <!-- TOP HORIZONTAL NAVBAR -->
+        <nav class="top-navbar">
+
+            <!-- BRAND -->
+            <div class="navbar-brand">
+
+                <div class="brand-icon">🌤️</div>
+
+                <div>
+                    <h2>Weather Application</h2>
+                    <span>Weather Dashboard</span>
+                </div>
+
+            </div>
+
+
+            <!-- NAVIGATION LINKS -->
+            <div class="navbar-links">
+
+                <a href="/" class="nav-link">
+                    <span>⌂</span>
+                    Overview
+                </a>
+
+                <a href="/forecast-page" class="nav-link active">
+                    <span>📅</span>
+                    Forecast
+                </a>
+
+                <a href="/weather-details" class="nav-link">
+                    <span>🌡️</span>
+                    Weather Details
+                </a>
+
+                <a href="{{ url_for('profile') }}" class="nav-link">
+                    <span>👤</span>
+                    My Profile
+                </a>
+
+                <a href="{{ url_for('logout') }}" class="nav-link logout-link">
+                    <span>↪</span>
+                    Logout
+                </a>
+
+            </div>
+
+        </nav>
+
+
+        <!-- CITY SEARCH -->
+        <section class="search-section">
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="city"
+                    placeholder="Search city, town or village..."
+                    autocomplete="off"
+                    aria-label="Enter city name"
+                >
+
+                <button id="searchBtn" type="button">
+                    🔍 Search
+                </button>
+
+                <button id="locationBtn" type="button">
+                    📍 Use My Location
+                </button>
+
+                <button
+                    id="themeToggle"
+                    class="theme-toggle"
+                    type="button"
+                    aria-label="Toggle theme">
+                    🌙
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- CURRENT WEATHER SUMMARY -->
+        <section id="overview" class="forecast-section">
+
+            <div class="section-title">
+                <h2>🌤️ Current Weather</h2>
+                <p>Current conditions for your selected city</p>
+            </div>
+
+            <section id="weatherResult" class="weather-result">
+
+                <div class="weather-main">
+
+                    <div class="weather-icon-wrapper">
+
+                        <img
+                            id="weatherIcon"
+                            src=""
+                            alt="Weather Icon"
+                        >
+
+                    </div>
+
+                    <div class="weather-main-info">
+
+                        <h2 id="cityName">
+                            Search Your City
+                        </h2>
+
+                        <h3 id="temperature">
+                            -- °C
+                        </h3>
+
+                        <p id="description">
+                            Live weather updates
+                        </p>
+
+                        <p class="feels-like-main">
+                            Feels Like:
+                            <span id="feelsLike">--</span> °C
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- WEATHER DETAILS -->
+                <div class="details">
+
+                    <div class="weather-detail">
+                        <span class="detail-icon">💧</span>
+                        <span class="detail-title">Humidity</span>
+                        <span id="humidity" class="detail-value">--</span>
+                        <span class="detail-unit">%</span>
+                    </div>
+
+                    <div class="weather-detail">
+                        <span class="detail-icon">💨</span>
+                        <span class="detail-title">Wind Speed</span>
+                        <span id="wind" class="detail-value">--</span>
+                        <span class="detail-unit">km/h</span>
+                    </div>
+
+                    <div class="weather-detail">
+                        <span class="detail-icon">🌡️</span>
+                        <span class="detail-title">Pressure</span>
+                        <span id="pressure" class="detail-value">--</span>
+                        <span class="detail-unit">hPa</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- HOURLY FORECAST -->
+        <section id="hourlyContainer" class="forecast-section">
+
+            <div class="section-title">
+                <h2>🕐 Hourly Forecast</h2>
+                <p>Weather updates for upcoming hours</p>
+            </div>
+
+            <div id="hourlyCards" class="hourly-cards"></div>
+
+        </section>
+
+
+        <!-- TEMPERATURE GRAPH -->
+        <section id="temperatureGraphSection" class="forecast-section">
+
+            <div class="section-title">
+                <h2>📈 Temperature Graph</h2>
+                <p>Upcoming 8 hours temperature analysis</p>
+            </div>
+
+            <div class="temperature-graph-card">
+                <canvas id="temperatureChart"></canvas>
+            </div>
+
+        </section>
+
+
+        <!-- 5 DAY FORECAST -->
+        <section id="forecastSection" class="forecast-section">
+
+            <div class="section-title">
+                <h2>📅 5-Day Forecast</h2>
+                <p>Plan your next five days</p>
+            </div>
+
+            <div id="forecastContainer" class="forecast-container"></div>
+
+        </section>
+
+
+        <!-- SUNRISE AND SUNSET -->
+        <section id="sunTimeSection" class="forecast-section">
+
+            <div class="section-title">
+                <h2>🌅 Sunrise & Sunset</h2>
+                <p>Sun timings for your selected location</p>
+            </div>
+
+            <div class="details">
+
+                <div class="weather-detail">
+                    <span class="detail-icon">🌄</span>
+                    <span class="detail-title">Sunrise</span>
+                    <span id="sunriseTime" class="detail-value">--</span>
+                </div>
+
+                <div class="weather-detail">
+                    <span class="detail-icon">🌇</span>
+                    <span class="detail-title">Sunset</span>
+                    <span id="sunsetTime" class="detail-value">--</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <p>
+                🌦️ Weather Application |
+                Powered by OpenWeather
+            </p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- MAIN JAVASCRIPT -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

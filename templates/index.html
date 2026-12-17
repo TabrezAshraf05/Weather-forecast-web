@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071c2c">
+    <meta name="description" content="Weather Application - Live weather and forecasts">
+
+    <title>Weather Application | Overview</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard-main">
+
+        <!-- TOP HEADER -->
+        <header class="top-header">
+
+            <div class="header-left">
+                <div>
+                    <h1>Weather Overview</h1>
+                    <p class="subtitle">
+                        Your personal weather experience
+                    </p>
+                </div>
+            </div>
+
+            <div class="header-status">
+                <span class="status-dot"></span>
+                Live Weather Dashboard
+            </div>
+
+            <div class="user-info">
+                <span>
+                    👤 Welcome, {{ session.get('user_name', 'User') }}
+                </span>
+            </div>
+
+        </header>
+
+
+        <!-- TOP HORIZONTAL NAVBAR -->
+        <nav class="top-navbar">
+
+            <!-- BRAND -->
+            <div class="navbar-brand">
+
+                <div class="brand-icon">🌤️</div>
+
+                <div>
+                    <h2>Weather Application</h2>
+                    <span>Weather Dashboard</span>
+                </div>
+
+            </div>
+
+
+            <!-- NAVIGATION LINKS -->
+            <div class="navbar-links">
+
+                <a href="/" class="nav-link active">
+                    <span>⌂</span>
+                    Overview
+                </a>
+
+                <a href="/forecast-page" class="nav-link">
+                    <span>📅</span>
+                    Forecast
+                </a>
+
+                <a href="/weather-details" class="nav-link">
+                    <span>🌡️</span>
+                    Weather Details
+                </a>
+
+                <a href="{{ url_for('profile') }}" class="nav-link">
+                    <span>👤</span>
+                    My Profile
+                </a>
+
+                <a href="{{ url_for('logout') }}" class="nav-link logout-link">
+                    <span>↪</span>
+                    Logout
+                </a>
+
+            </div>
+
+        </nav>
+
+
+        <!-- CITY SEARCH -->
+        <section class="search-section">
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="city"
+                    placeholder="Search city, town or village..."
+                    autocomplete="off"
+                    aria-label="Enter city name"
+                >
+
+                <button id="searchBtn" type="button">
+                    🔍 Search
+                </button>
+
+                <button id="locationBtn" type="button">
+                    📍 My Location
+                </button>
+
+                <button
+                    id="themeToggle"
+                    class="theme-toggle"
+                    type="button"
+                    aria-label="Toggle theme">
+                    🌙
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- CURRENT WEATHER OVERVIEW -->
+        <section id="overview">
+
+            <div class="section-title">
+                <h2>🌤️ Current Weather</h2>
+                <p>Live weather information for your selected city</p>
+            </div>
+
+
+            <section id="weatherResult" class="weather-result">
+
+                <!-- MAIN WEATHER -->
+                <div class="weather-main">
+
+                    <div class="weather-icon-wrapper">
+
+                        <img
+                            id="weatherIcon"
+                            src=""
+                            alt="Weather Icon"
+                        >
+
+                    </div>
+
+
+                    <div class="weather-main-info">
+
+                        <h2 id="cityName">
+                            Search Your City
+                        </h2>
+
+                        <h3 id="temperature">
+                            -- °C
+                        </h3>
+
+                        <p id="description">
+                            Live weather updates
+                        </p>
+
+                        <p class="feels-like-main">
+                            Feels Like:
+                            <span id="feelsLike">--</span> °C
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CURRENT WEATHER DETAILS -->
+                <div class="details">
+
+                    <div class="weather-detail">
+
+                        <span class="detail-icon">💧</span>
+
+                        <span class="detail-title">
+                            Humidity
+                        </span>
+
+                        <span id="humidity" class="detail-value">
+                            --
+                        </span>
+
+                        <span class="detail-unit">%</span>
+
+                    </div>
+
+
+                    <div class="weather-detail">
+
+                        <span class="detail-icon">💨</span>
+
+                        <span class="detail-title">
+                            Wind Speed
+                        </span>
+
+                        <span id="wind" class="detail-value">
+                            --
+                        </span>
+
+                        <span class="detail-unit">
+                            km/h
+                        </span>
+
+                    </div>
+
+
+                    <div class="weather-detail">
+
+                        <span class="detail-icon">🌡️</span>
+
+                        <span class="detail-title">
+                            Pressure
+                        </span>
+
+                        <span id="pressure" class="detail-value">
+                            --
+                        </span>
+
+                        <span class="detail-unit">
+                            hPa
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- LIVE WEATHER MAP -->
+        <section
+            id="weatherMapSection"
+            class="forecast-section">
+
+            <div class="section-title">
+
+                <h2>🗺️ Live Weather Map</h2>
+
+                <p>
+                    Explore weather around your location
+                </p>
+
+            </div>
+
+
+            <div class="weather-map-card">
+
+                <div id="weatherMap"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+
+            <p>
+                🌦️ Weather Application |
+                Powered by OpenWeather
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<!-- LEAFLET MAP JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
+<!-- MAIN JAVASCRIPT -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

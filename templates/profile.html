@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | Weather App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="weather-icon">👤</div>
+
+            <h1>My Profile</h1>
+            <p class="subtitle">Your account information</p>
+
+            <div class="profile-details">
+                <div class="profile-field">
+                    <label>Full Name</label>
+                    <p>{{ user.name }}</p>
+                </div>
+
+                <div class="profile-field">
+                    <label>Email Address</label>
+                    <p>{{ user.email }}</p>
+                </div>
+
+                <div class="profile-field">
+                    <label>Account Created</label>
+                    <p>
+                        {{ user.created_at.strftime('%d %B %Y') if user.created_at else 'Not available' }}
+                    </p>
+                </div>
+            </div>
+
+            <a class="profile-button" href="{{ url_for('home') }}">
+                Back to Dashboard
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
